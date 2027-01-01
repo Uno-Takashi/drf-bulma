@@ -35,3 +35,7 @@
     height: 1rem;
     accent-color: var(--bulma-link);
 }
+:is(.-input, .-textarea)::placeholder {
+    color: var(--dr-muted);
+    opacity: 1;
+}
