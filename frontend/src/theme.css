@@ -1,0 +1,37 @@
+/* The names of the frame (frame.css) for the colours of Bulma, and where it meets the markup of REST framework. */
+:root {
+    --dr-page: var(--bulma-scheme-main);
+    --dr-surface: var(--bulma-scheme-main);
+    --dr-text: var(--bulma-text);
+    --dr-muted: color-mix(in srgb, var(--bulma-text-weak) 70%, var(--bulma-text-strong));
+    --dr-border: var(--bulma-border);
+    --dr-hover: var(--bulma-background);
+    --dr-code: var(--bulma-background);
+    --dr-link: var(--bulma-link-text);
+    --dr-primary: var(--bulma-primary);
+    --dr-accent: var(--bulma-link);
+    --dr-danger: var(--bulma-danger-on-scheme);
+    --dr-radius: var(--bulma-radius);
+    --dr-size: 1rem;
+    --dr-font: var(--bulma-family-primary);
+    --dr-mono: var(--bulma-family-code);
+}
+.-select:not([multiple], [size]:not([size="1"])) {
+    padding-inline-end: 2.5em;
+    background-image:
+        linear-gradient(45deg, transparent 50%, var(--bulma-link) 50%),
+        linear-gradient(-45deg, transparent 50%, var(--bulma-link) 50%);
+    background-position:
+        right 1.4em center,
+        right 1.1em center;
+    background-repeat: no-repeat;
+    background-size: 0.32em 0.32em;
+}
+.-input {
+    display: block;
+}
+.-check {
+    width: 1rem;
+    height: 1rem;
+    accent-color: var(--bulma-link);
+}
