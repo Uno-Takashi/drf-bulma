@@ -2,6 +2,8 @@ import pytest
 from django.test import override_settings
 from playwright.sync_api import expect
 
+from .reading import faint_under_the_mouse
+
 BACKGROUND = "getComputedStyle(document.body).backgroundColor"
 
 
@@ -38,6 +40,7 @@ def test_the_focus_can_be_seen(name, show, new_page):
         active: document.activeElement.outerHTML.slice(0, 200),
     })"""
     stops = page.locator("a[href]:visible, button:visible, :is(input, select, textarea):visible")
+    assert stops.count() >= 3
     for index in range(stops.count()):
         stop = stops.nth(index)
         page.evaluate("document.activeElement.blur()")
@@ -49,7 +52,7 @@ def test_the_focus_can_be_seen(name, show, new_page):
 
 @pytest.mark.parametrize("scheme", ["light", "dark"])
 @pytest.mark.parametrize("name", ["detail", "detail-delete", "admin-list", "login"])
-def test_links_and_buttons_can_be_read_under_the_mouse(name, scheme, show, new_page, faint_under_the_mouse):
+def test_links_and_buttons_can_be_read_under_the_mouse(name, scheme, show, new_page):
     page = new_page(color_scheme=scheme)
     show(page, name)
     assert faint_under_the_mouse(page) == []
