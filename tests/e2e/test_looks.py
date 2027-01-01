@@ -24,13 +24,19 @@ def test_a_fixed_scheme_wins_over_the_system(name, system, show, new_page):
 @pytest.mark.parametrize("name", ["list", "login", "admin-list"])
 def test_the_focus_can_be_seen(name, show, new_page):
     """Every stop of the Tab key looks different with the focus."""
-    page = new_page(reduced_motion="reduce")
+    page = new_page()
     show(page, name)
+    page.add_style_tag(content="*, ::before, ::after { transition: none !important }")
     look = """element => {
         const names = ["outline", "boxShadow", "borderColor", "backgroundColor", "backgroundImage"];
         const parts = [[element], [element, "::after"], [element.parentElement]];
         return JSON.stringify(parts.map((part) => names.map((name) => getComputedStyle(...part)[name])));
     }"""
+    state = """element => JSON.stringify({
+        element: element.outerHTML,
+        focus: [document.hasFocus(), element.matches(":focus"), element.matches(":focus-visible")],
+        active: document.activeElement.outerHTML.slice(0, 200),
+    })"""
     stops = page.locator("a[href]:visible, button:visible, :is(input, select, textarea):visible")
     for index in range(stops.count()):
         stop = stops.nth(index)
@@ -38,12 +44,7 @@ def test_the_focus_can_be_seen(name, show, new_page):
         before = stop.evaluate(look)
         page.keyboard.press("Shift")
         stop.focus()
-        for _ in range(50):
-            page.wait_for_timeout(20)
-            if stop.evaluate(look) != before:
-                break
-        else:
-            pytest.fail(stop.evaluate("element => element.outerHTML"))
+        assert stop.evaluate(look) != before, stop.evaluate(state)
 
 
 @pytest.mark.parametrize("scheme", ["light", "dark"])
