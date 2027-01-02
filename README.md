@@ -1,7 +1,7 @@
 # drf-bulma
 
 [![CI](https://github.com/Uno-Takashi/drf-bulma/actions/workflows/ci.yml/badge.svg)](https://github.com/Uno-Takashi/drf-bulma/actions/workflows/ci.yml)
-[![Coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Funo-takashi.github.io%2Fdrf-bulma%2Fcoverage%2Fbadge.json)](https://uno-takashi.github.io/drf-bulma/coverage/)
+[![Coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fdrf-bulma.u-not.app%2Fcoverage%2Fbadge.json)](https://drf-bulma.u-not.app/coverage/)
 [![PyPI](https://img.shields.io/pypi/v/drf-bulma)](https://pypi.org/project/drf-bulma/)
 
 The [browsable API](https://www.django-rest-framework.org/topics/browsable-api/) of Django REST framework in the design
@@ -16,7 +16,7 @@ of [Bulma](https://bulma.io): lists, details, forms, filters, pages, the sign-in
 - **Tested** in Chromium, Firefox and WebKit: the contrast on all pages, the menus, tabs and boxes, and the look of the
   parts against Bulma itself.
 
-[Look at all pages in the preview](https://uno-takashi.github.io/drf-bulma/).
+[Look at all pages in the preview](https://drf-bulma.u-not.app/).
 
 ## Installation
 
